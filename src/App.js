@@ -1,24 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Header from "./components/header";
+import Home from "./pages/Home";
+import CartPop from "./components/cartpop";
+import { CartProvider } from "./context/cartContext";
+import "./styles.css";
 
 function App() {
+  const [search, setSearch] = useState("");
+  const [cartOpen, setCartOpen] = useState(false);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <CartProvider>
+      <div className="App">
+        <Header setSearch={setSearch} setCartOpen={setCartOpen} />
+        <Home search={search} />
+        {cartOpen && <CartPop setCartOpen={setCartOpen} />}
+      </div>
+    </CartProvider>
   );
 }
 
